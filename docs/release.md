@@ -14,7 +14,7 @@ Do this once. The store is a Cloudflare R2 bucket behind the domain `packages.ty
    - Cache eligibility: eligible for cache
    - Edge TTL: ignore the cache-control header and use one year
    - Browser TTL: override the origin and use one year
-   - Status code TTL: no cache for 400 and above, so that Cloudflare doesn't remember a missing file
+   - Status code TTL: "No store" for 400 and above, so that Cloudflare doesn't remember a missing file
 4. Add a response header transform rule for the same host. It sets `Access-Control-Allow-Origin` to `*`, because Typewright is at another address and browsers require this header.
 5. Create an R2 API token with the permission Object Read & Write, only for this bucket.
 
