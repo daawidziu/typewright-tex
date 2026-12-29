@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "noEmit": false,
+    "outDir": ".work/package/types",
+    "rootDir": "src"
+  },
+  "files": ["src/index.ts", "src/browser/index.ts", "src/node/index.ts"],
+  "include": []
+}
