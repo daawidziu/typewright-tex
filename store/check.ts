@@ -24,10 +24,11 @@ const report = (name: string, problems: string[]): void => {
 const YEAR = 31_536_000;
 
 const checkHeaders = async (path: string) => {
-  const { headers, status } = await fetch(`${address}/${path}`, {
+  // Not HEAD: Cloudflare doesn't cache it, so its answer has no cache-control.
+  const { body, headers, status } = await fetch(`${address}/${path}`, {
     headers: { "accept-encoding": "br", origin: "https://example.com" },
-    method: "HEAD",
   });
+  await body?.cancel();
   const problems: string[] = [];
   if (status !== 200) {
     problems.push(`The status is ${status}`);
