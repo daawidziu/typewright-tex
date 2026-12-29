@@ -1,0 +1,14 @@
+# Dependencies
+node_modules
+
+# Downloads and everything the scripts build
+.work
+
+# Build outputs
+dist
+
+# TypeScript
+*.tsbuildinfo
+
+# Misc
+.DS_Store

@@ -1,0 +1,49 @@
+{
+  "name": "@typewright/tex",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser/index.ts",
+    "./node": "./src/node/index.ts"
+  },
+  "scripts": {
+    "build:engine": "scripts/build-engine.sh",
+    "build:store": "bun store/build.ts",
+    "build:package": "bun scripts/build-package.ts",
+    "upload:store": "bun store/upload.ts",
+    "check:store": "bun store/check.ts",
+    "serve:store": "bun store/serve.ts",
+    "compile": "bun scripts/compile.ts",
+    "compare": "bun bench/compare.ts",
+    "papers": "bun bench/fetch-papers.ts",
+    "test": "vitest run --project node",
+    "test:browsers": "vitest run --project 'browser*'",
+    "check-types": "tsc --noEmit",
+    "check": "ultracite check",
+    "fix": "ultracite fix"
+  },
+  "devDependencies": {
+    "@vitest/browser-playwright": "5.1.2",
+    "bun-types": "1.4.5",
+    "oxfmt": "^0.80.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "playwright": "1.66.0",
+    "typescript": "7.0.2",
+    "ultracite": "8.3.2",
+    "vitest": "5.1.2"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.4.5"
+    }
+  },
+  "engines": {
+    "bun": ">=1.4.5"
+  },
+  "packageManager": "bun@1.4.5"
+}
